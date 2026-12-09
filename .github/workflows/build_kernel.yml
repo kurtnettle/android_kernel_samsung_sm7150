@@ -60,8 +60,8 @@ jobs:
         id: cache-clang
         uses: actions/cache@v4
         with:
-          path: llvm-21
-          key: clang-r29-r563880c
+          path: llvm-22
+          key: clang-r596125
 
       - name: Download Google clang
         if: steps.cache-clang.outputs.cache-hit != 'true'
