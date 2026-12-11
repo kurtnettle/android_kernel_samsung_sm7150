@@ -55,7 +55,7 @@ build_dtbo() {
     echo "-----------------------------------------------"
     DTBO_FILES=$(find $(pwd)/out/arch/arm64/boot/dts/samsung/ -name sm*150-sec-$DEVICE-eur-overlay-*.dtbo)
     $(pwd)/tools/mkdtimg create $(pwd)/out/dtbo.img --page_size=4096 ${DTBO_FILES}
-    if [[ "$DEVICE" == "a71" ]]; then
+    if [[ "$DEVICE" == "m51" ]]; then
         cp out/dtbo.img dtbo-$DEVICE.img
     fi
 }
@@ -74,7 +74,7 @@ build_boot() {
     SECOFFSET="0x00000000"
     DTBOFFSET="0x01f00000"
     TAGSOFFSET="0x01e00000"
-    BOARD="SRPSF18B011"
+    BOARD="SRPTD22A006"
     PAGESZ="4096"
     RAMDISK="$(pwd)/boot/ramdisk"
     MONTH="$(date +%Y-%m)"
@@ -137,7 +137,7 @@ prepare_ak3() {
 build_kernel
 build_dtb
 build_dtbo
-if [[ "$DEVICE" == "a71" ]]; then
+if [[ "$DEVICE" == "m51" ]]; then
     build_boot
     prepare_susfs
 fi
