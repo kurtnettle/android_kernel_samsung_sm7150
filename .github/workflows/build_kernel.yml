@@ -108,7 +108,7 @@ jobs:
           path: AnyKernel3/
 
       - name: Upload SUSFS KSU module
-        if: matrix.device.name == 'm51'
+        if: matrix.device.name == 'm51' && matrix.ksu_status == 'y'
         uses: actions/upload-artifact@v5
         with:
           name: susfs-module
