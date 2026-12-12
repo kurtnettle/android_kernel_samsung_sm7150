@@ -139,6 +139,8 @@ build_dtb
 build_dtbo
 if [[ "$DEVICE" == "m51" ]]; then
     build_boot
-    prepare_susfs
+    if [[ "$KSU_STATUS" == "y" ]]; then
+        prepare_susfs
+    fi
 fi
 prepare_ak3
